@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="bs" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiket na klik – Zakon, stvarnost i izlaz iz klađenja | Projekt Građanin</title>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#135054',
+              dark: '#0d3b3e',
+              light: '#e6f2f2',
+              muted: '#f6f8f8',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased selection:bg-brand-light selection:text-brand-dark">
+
+  <!-- ==================== STICKY NAVIGACIJA ==================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo / Naziv -->
+        <a href="#pocetna" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-xl bg-brand text-white flex items-center justify-center shadow-sm group-hover:bg-brand-dark transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-display font-bold text-slate-900 text-base tracking-tight">Tiket na klik</span>
+            <span class="block text-[11px] font-medium text-brand uppercase tracking-wider">Projekt Građanin</span>
+          </div>
+        </a>
+
+        <!-- Desktop linkovi -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-medium text-slate-600">
+          <a href="#pocetna" class="px-3 py-2 rounded-lg hover:text-brand hover:bg-brand-light/60 transition-colors">Početna</a>
+          <a href="#podaci" class="px-3 py-2 rounded-lg hover:text-brand hover:bg-brand-light/60 transition-colors">Podaci i Zakon</a>
+          <a href="#odvikavanje" onclick="switchHubTab('kalkulator')" class="px-3 py-2 rounded-lg hover:text-brand hover:bg-brand-light/60 transition-colors">Odvikavanje</a>
+          <a href="#odvikavanje" onclick="switchHubTab('kviz')" class="px-3 py-2 rounded-lg hover:text-brand hover:bg-brand-light/60 transition-colors">Kviz</a>
+          <a href="#prijava" class="px-3 py-2 rounded-lg hover:text-brand hover:bg-brand-light/60 transition-colors">Prijava kršenja</a>
+          <a href="#izvori" class="px-3 py-2 rounded-lg hover:text-brand hover:bg-brand-light/60 transition-colors">Izvori</a>
+        </nav>
+
+        <!-- Mobilni meni dugme -->
+        <button id="mobileMenuBtn" type="button" aria-label="Otvori navigaciju" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobilni padajući meni -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 shadow-lg">
+      <a href="#pocetna" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-light hover:text-brand">Početna</a>
+      <a href="#podaci" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-light hover:text-brand">Podaci i Zakon</a>
+      <a href="#odvikavanje" onclick="switchHubTab('kalkulator')" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-light hover:text-brand">Odvikavanje</a>
+      <a href="#odvikavanje" onclick="switchHubTab('kviz')" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-light hover:text-brand">Kviz</a>
+      <a href="#prijava" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-light hover:text-brand">Prijava kršenja</a>
+      <a href="#izvori" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-light hover:text-brand">Izvori</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 1. HERO SEKCIJA ==================== -->
+    <section id="pocetna" class="relative overflow-hidden bg-gradient-to-b from-brand-muted to-white pt-14 pb-16 sm:pt-20 sm:pb-24 border-b border-slate-200/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <!-- Bedž -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-light text-brand text-xs sm:text-sm font-semibold tracking-wide uppercase mb-6 border border-brand/15">
+          <span class="w-2 h-2 rounded-full bg-brand"></span>
+          PROJEKT GRAĐANIN | ŠKOLSKA 2026./2027. GODINA
+        </div>
+
+        <!-- Glavni naslov -->
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight mb-6">
+          Tiket na klik – <span class="text-brand">Zakon, stvarnost i izlaz</span> iz klađenja
+        </h1>
+
+        <!-- Podnaslov -->
+        <p class="max-w-3xl mx-auto text-base sm:text-lg text-slate-600 leading-relaxed mb-9">
+          Informativna i interaktivna platforma o zaštiti maloljetnika od igara na sreću u FBiH, stvarnim podacima inspekcijskog nadzora te besplatnim alatima za prevenciju i odvikavanje – bez registracije i bez prikupljanja podataka.
+        </p>
+
+        <!-- CTA Dugmad -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-10">
+          <a href="#odvikavanje" onclick="switchHubTab('kalkulator')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-brand text-white font-semibold text-sm sm:text-base shadow-md shadow-brand/20 hover:bg-brand-dark transition-all">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Alati za odvikavanje i test
+          </a>
+          <a href="#podaci" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white text-brand font-semibold text-sm sm:text-base border border-brand/25 hover:bg-brand-light/60 transition-all">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+            </svg>
+            Pogledaj podatke i zakon
+          </a>
+        </div>
+
+        <!-- Privatnost banner -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-600 shadow-sm">
+          <svg class="w-4 h-4 text-brand shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+          </svg>
+          <span><strong>100% privatno</strong> – svi podaci iz testa i brojača ostaju isključivo na tvom uređaju.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. NADZOR U PRAKSI I ZAŠTITA MALOLJETNIKA ==================== -->
+    <section id="podaci" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Zaglavlje sekcije -->
+        <div class="max-w-3xl mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand">Alternativne mjere javne politike</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1.5 mb-3">
+            Nadzor u praksi i zaštita maloljetnika
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base">
+            Podaci Porezne uprave FBiH za mart 2026. i zakonska ograničenja u FBiH pokazuju obim kontrola, utvrđene nepravilnosti i izazove u provedbi propisa.
+          </p>
+        </div>
+
+        <!-- Red 1: 3 animirane kartice (Nadzor u praksi) -->
+        <div id="statsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+          <!-- Kartica 1 -->
+          <div class="rounded-2xl bg-brand-muted border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-brand mb-3">1.062 kontrole</span>
+              <div class="rounded-xl bg-brand-light/70 border border-brand/10 py-5 px-4 text-center mb-4">
+                <span class="count-up font-display text-3xl sm:text-4xl font-extrabold text-brand-dark" data-target="1062" data-suffix="">0</span>
+              </div>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Inspekcijska nadzora provedena u martu 2026. kod priređivača igara na sreću – kladionica.
+            </p>
+          </div>
+
+          <!-- Kartica 2 -->
+          <div class="rounded-2xl bg-brand-muted border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-brand mb-3">241 prekršajni nalog</span>
+              <div class="rounded-xl bg-brand-light/70 border border-brand/10 py-5 px-4 text-center mb-4">
+                <span class="count-up font-display text-3xl sm:text-4xl font-extrabold text-brand-dark" data-target="241" data-suffix="">0</span>
+                <span class="block text-xs font-semibold text-brand mt-1">~22,7% kontrolisanih objekata</span>
+              </div>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              U toliko kontrola izdani su prekršajni nalozi zbog utvrđenih nepravilnosti.
+            </p>
+          </div>
+
+          <!-- Kartica 3 -->
+          <div class="rounded-2xl bg-brand-muted border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-brand mb-3">949.550 KM kazni</span>
+              <div class="rounded-xl bg-brand-light/70 border border-brand/10 py-5 px-4 text-center mb-4">
+                <span class="count-up font-display text-3xl sm:text-4xl font-extrabold text-brand-dark" data-target="949550" data-suffix=" KM">0 KM</span>
+              </div>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Ukupan iznos izrečenih novčanih kazni. Ovi podaci se odnose na kontrolisani uzorak, ne na sve kladionice u BiH.
+            </p>
+          </div>
+        </div>
+
+        <!-- Red 2: Zaštita maloljetnika -->
+        <div class="mb-4">
+          <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900">
+            Zaštita maloljetnika (Zakon o igrama na sreću FBiH)
+          </h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+          <!-- Dobna granica -->
+          <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm hover:border-brand/40 transition-colors">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand">Dobna granica</span>
+              <span class="px-2.5 py-1 rounded-lg bg-brand-light text-brand-dark text-xs font-bold">Član 5.</span>
+            </div>
+            <div class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">18 godina</div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Prema članu 5. Zakona, osobama mlađim od 18 godina zabranjeno je zaprimanje uplata i učestvovanje u kazinima, kladionicama, automat-klubovima i putem interneta.
+            </p>
+          </div>
+
+          <!-- Udaljenost -->
+          <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm hover:border-brand/40 transition-colors">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand">Udaljenost</span>
+              <span class="px-2.5 py-1 rounded-lg bg-brand-light text-brand-dark text-xs font-bold">Prostorni limit</span>
+            </div>
+            <div class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">100 metara</div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              U FBiH je propisana najmanja udaljenost kladionica od obrazovnih i vjerskih ustanova.
+            </p>
+          </div>
+
+          <!-- Kazne -->
+          <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm hover:border-brand/40 transition-colors">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand">Kazne za pravna lica</span>
+              <span class="px-2.5 py-1 rounded-lg bg-brand-light text-brand-dark text-xs font-bold">Analiza Detektora</span>
+            </div>
+            <div class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">5.000 – 12.000 KM</div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Prema analizi Detektora, toliko iznosi kazna za pravno lice u FBiH ako se u prostoru za klađenje zateknu maloljetnici.
+            </p>
+          </div>
+        </div>
+
+        <!-- Sažetak zakonskog okvira (2 pregledne kartice) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="rounded-2xl bg-brand-muted border border-slate-200/80 p-6">
+            <div class="flex items-center gap-2.5 mb-3">
+              <div class="w-8 h-8 rounded-lg bg-brand text-white flex items-center justify-center text-sm font-bold">§</div>
+              <h4 class="font-display font-bold text-slate-900 text-base sm:text-lg">Osnovni zakon i nadležnost</h4>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed mb-3">
+              <strong>Zakon o igrama na sreću FBiH</strong> objavljen je u <em>„Službenim novinama FBiH“, br. 48/15 i 60/15</em>. Uređuje vrste igara, odobrenja, naknade, nadzor i kaznene odredbe. Nadzor obavljaju <strong>Federalno ministarstvo finansija</strong> i <strong>Porezna uprava FBiH</strong>.
+            </p>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-700">
+              <strong>Važna napomena:</strong> U Bosni i Hercegovini ne postoji jedinstven državni zakon za sve igre na sreću. Prikazani okvir odnosi se na propise Federacije BiH.
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-brand-muted border border-slate-200/80 p-6">
+            <div class="flex items-center gap-2.5 mb-3">
+              <div class="w-8 h-8 rounded-lg bg-brand text-white flex items-center justify-center text-sm font-bold">2</div>
+              <h4 class="font-display font-bold text-slate-900 text-base sm:text-lg">Podjela igara na sreću po Zakonu</h4>
+            </div>
+            <div class="space-y-3 text-sm text-slate-600">
+              <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+                <span class="block font-bold text-brand text-xs uppercase tracking-wider mb-1">Klasične (lutrijske) igre</span>
+                Loto, keno, srećke, sportska prognoza – Toto, TV tombola – Bingo i tombola Bingo u zatvorenom prostoru (priređuju se putem Lutrije BiH, uz zakonske izuzetke).
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+                <span class="block font-bold text-brand text-xs uppercase tracking-wider mb-1">Posebne igre</span>
+                Igre u kasinima, igre na automatima i klađenje na sportske rezultate i druge neizvjesne događaje. Za njih su propisani posebni uslovi i odobrenja.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. INTERAKTIVNI HUB ZA ODVIKAVANJE I PREVENCIJU ==================== -->
+    <section id="odvikavanje" class="py-16 sm:py-20 bg-brand-muted border-y border-slate-200/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand">Interaktivni alati bez baze podataka</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1.5 mb-3">
+            Odvikavanje, samoprocjena i provjera znanja
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base">
+            Izračunaj stvarnu cijenu klađenja, prati svoj napredak lokalno na uređaju, uradi anonimni test rizika ili provjeri koliko poznaješ zakon.
+          </p>
+        </div>
+
+        <!-- Tab Navigacija -->
+        <div class="flex flex-wrap justify-center gap-2 mb-8" role="tablist">
+          <button id="tab-btn-kalkulator" type="button" onclick="switchHubTab('kalkulator')" class="hub-tab-btn px-4 sm:px-5 py-3 rounded-xl text-sm font-semibold transition-all bg-brand text-white shadow-sm">
+            1. Kalkulator &amp; Brojač
+          </button>
+          <button id="tab-btn-test" type="button" onclick="switchHubTab('test')" class="hub-tab-btn px-4 sm:px-5 py-3 rounded-xl text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:bg-brand-light/60">
+            2. Anonimni test rizika
+          </button>
+          <button id="tab-btn-kviz" type="button" onclick="switchHubTab('kviz')" class="hub-tab-btn px-4 sm:px-5 py-3 rounded-xl text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:bg-brand-light/60">
+            3. Kviz o zakonu
+          </button>
+        </div>
+
+        <!-- TAB 1: KALKULATOR UŠTEDE & BROJAČ BEZ KLAĐENJA -->
+        <div id="tab-panel-kalkulator" class="hub-tab-panel space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Kalkulator uštede -->
+            <div class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 shadow-sm">
+              <h3 class="font-display text-lg font-bold text-slate-900 mb-1">Kalkulator stvarnog troška</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mb-6">Unesi prosječan sedmični iznos koji se troši na tikete ili online igre.</p>
+
+              <div class="mb-6">
+                <div class="flex items-center justify-between mb-2">
+                  <label for="weeklySpendInput" class="text-sm font-semibold text-slate-700">Sedmična potrošnja (KM):</label>
+                  <div class="flex items-center gap-1.5">
+                    <input id="weeklySpendInput" type="number" min="5" max="500" step="5" value="30" class="w-24 px-3 py-1.5 rounded-lg border border-slate-300 text-right font-bold text-brand-dark focus:outline-none focus:ring-2 focus:ring-brand/40" />
+                    <span class="text-sm font-bold text-slate-600">KM</span>
+                  </div>
+                </div>
+                <input id="weeklySpendSlider" type="range" min="5" max="500" step="5" value="30" class="w-full accent-[#135054] cursor-pointer" />
+                <div class="flex justify-between text-xs text-slate-400 mt-1">
+                  <span>5 KM</span>
+                  <span>250 KM</span>
+                  <span>500 KM</span>
+                </div>
+              </div>
+
+              <!-- Rezultati gubitka -->
+              <div class="grid grid-cols-3 gap-3 mb-6">
+                <div class="p-3.5 rounded-xl bg-brand-muted border border-slate-200/80 text-center">
+                  <span class="block text-[11px] font-semibold uppercase text-slate-500 mb-1">Mjesečno</span>
+                  <span id="calcMonthly" class="font-display text-base sm:text-lg font-extrabold text-slate-900">130 KM</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-brand-light/70 border border-brand/20 text-center">
+                  <span class="block text-[11px] font-semibold uppercase text-brand mb-1">Godišnje</span>
+                  <span id="calcYearly" class="font-display text-base sm:text-lg font-extrabold text-brand-dark">1.560 KM</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-brand-muted border border-slate-200/80 text-center">
+                  <span class="block text-[11px] font-semibold uppercase text-slate-500 mb-1">Za 5 godina</span>
+                  <span id="calcFiveYears" class="font-display text-base sm:text-lg font-extrabold text-slate-900">7.800 KM</span>
+                </div>
+              </div>
+
+              <!-- Dinamička kartica: Šta umjesto toga? -->
+              <div class="p-4 rounded-xl bg-brand text-white">
+                <span class="block text-xs font-semibold uppercase tracking-wider text-brand-light/90 mb-1.5">
+                  Šta umjesto toga možeš priuštiti za godinu dana?
+                </span>
+                <p id="calcAlternative" class="text-sm sm:text-base font-medium leading-relaxed">
+                  Novi laptop ili kvalitetan pametni telefon + godišnja članarina za teretanu.
+                </p>
+              </div>
+            </div>
+
+            <!-- Privatni Brojač čistih dana (localStorage) -->
+            <div class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-1">
+                  <h3 class="font-display text-lg font-bold text-slate-900">Privatni brojač čistih dana</h3>
+                  <span class="px-2.5 py-1 rounded-full bg-brand-light text-brand text-[11px] font-bold shrink-0">Lokalno</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-500 mb-5">Prati koliko dana si bez klađenja. Podatak se čuva isključivo u memoriji tvog preglednika (<code class="text-xs">localStorage</code>).</p>
+
+                <!-- Prikaz kada brojač NIJE aktivan -->
+                <div id="trackerSetup" class="space-y-4">
+                  <button id="startTodayBtn" type="button" class="w-full py-3.5 px-4 rounded-xl bg-brand text-white font-semibold text-sm hover:bg-brand-dark transition-colors shadow-sm">
+                    Započni brojač danas
+                  </button>
+                  <div class="relative flex py-1 items-center">
+                    <div class="flex-grow border-t border-slate-200"></div>
+                    <span class="flex-shrink mx-3 text-xs text-slate-400">ili odaberi datum zadnjeg tiketa</span>
+                    <div class="flex-grow border-t border-slate-200"></div>
+                  </div>
+                  <div class="flex gap-2">
+                    <input id="customStartDate" type="date" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand/40" />
+                    <button id="saveCustomDateBtn" type="button" class="px-4 py-2.5 rounded-xl bg-brand-light text-brand-dark font-semibold text-sm hover:bg-brand/15 transition-colors">
+                      Sačuvaj
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Prikaz kada brojač JESTE aktivan -->
+                <div id="trackerActive" class="hidden space-y-5">
+                  <div class="grid grid-cols-2 gap-3">
+                    <div class="p-4 rounded-xl bg-brand-light/60 border border-brand/15 text-center">
+                      <span class="block text-xs font-semibold text-brand uppercase">Dana bez klađenja</span>
+                      <span id="cleanDaysCount" class="font-display text-4xl font-extrabold text-brand-dark">0</span>
+                    </div>
+                    <div class="p-4 rounded-xl bg-brand-muted border border-slate-200 text-center">
+                      <span class="block text-xs font-semibold text-slate-500 uppercase">Procijenjena ušteda</span>
+                      <span id="savedSoFarAmount" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 block">0 KM</span>
+                    </div>
+                  </div>
+
+                  <!-- Motivacijske prekretnice -->
+                  <div>
+                    <span class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Motivacijske prekretnice</span>
+                    <div class="grid grid-cols-4 gap-2" id="milestonesGrid">
+                      <div data-days="1" class="milestone-badge p-2.5 rounded-xl border text-center text-xs font-semibold">1 dan</div>
+                      <div data-days="7" class="milestone-badge p-2.5 rounded-xl border text-center text-xs font-semibold">7 dana</div>
+                      <div data-days="30" class="milestone-badge p-2.5 rounded-xl border text-center text-xs font-semibold">30 dana</div>
+                      <div data-days="90" class="milestone-badge p-2.5 rounded-xl border text-center text-xs font-semibold">90 dana</div>
+                    </div>
+                  </div>
+
+                  <!-- Reset sa inline potvrdom -->
+                  <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
+                    <span id="trackerStartDateLabel" class="text-xs text-slate-500">Početak: --</span>
+                    <div id="resetControls">
+                      <button id="showResetConfirmBtn" type="button" class="text-xs font-semibold text-rose-600 hover:text-rose-700 underline">
+                        Resetuj brojač
+                      </button>
+                      <div id="resetConfirmBox" class="hidden inline-flex items-center gap-2">
+                        <span class="text-xs text-slate-600">Sigurno?</span>
+                        <button id="confirmResetBtn" type="button" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-semibold hover:bg-rose-700">Da</button>
+                        <button id="cancelResetBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-300">Ne</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="mt-5 text-[11px] text-slate-400 leading-relaxed">
+                Napomena: Brisanjem keša/podataka preglednika briše se i lokalni brojač. Nijedan podatak se ne šalje na internet.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: ANONIMNI TEST SAMOPROCJENE RIZIKA -->
+        <div id="tab-panel-test" class="hub-tab-panel hidden">
+          <div class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm">
+            <div class="mb-6">
+              <h3 class="font-display text-xl font-bold text-slate-900 mb-1">Anonimni test samoprocjene rizika</h3>
+              <p class="text-sm text-slate-600">Odgovori iskreno na 6 kratkih pitanja. Rezultat se izračunava odmah na tvom uređaju i nigdje se ne sprema.</p>
+            </div>
+
+            <form id="riskTestForm" class="space-y-4">
+              <!-- Pitanja se ubacuju dinamički putem JS -->
+              <div id="riskQuestionsContainer" class="space-y-4"></div>
+
+              <div class="pt-4 flex flex-wrap items-center gap-3">
+                <button type="submit" class="px-6 py-3 rounded-xl bg-brand text-white font-semibold text-sm hover:bg-brand-dark transition-colors shadow-sm">
+                  Prikaži procjenu
+                </button>
+                <button type="button" id="resetRiskTestBtn" class="px-5 py-3 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm hover:bg-slate-200 transition-colors">
+                  Očisti odgovore
+                </button>
+                <span id="riskTestError" class="hidden text-xs font-semibold text-rose-600">Molimo odgovori na svih 6 pitanja.</span>
+              </div>
+            </form>
+
+            <!-- Rezultat testa -->
+            <div id="riskResultBox" class="hidden mt-7 p-6 rounded-2xl border">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span id="riskBadge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider"></span>
+                <span id="riskScoreText" class="text-xs font-semibold text-slate-500"></span>
+              </div>
+              <h4 id="riskTitle" class="font-display text-lg font-bold mb-2"></h4>
+              <p id="riskSummary" class="text-sm leading-relaxed mb-4"></p>
+              <div class="bg-white/80 rounded-xl p-4 border border-slate-200/70 mb-4">
+                <span class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Praktični koraci za samopomoć:</span>
+                <ul id="riskTipsList" class="list-disc list-inside text-sm text-slate-700 space-y-1.5"></ul>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                <strong>Važna napomena:</strong> Ovaj test služi isključivo u informativne svrhe i <strong>nije medicinska dijagnoza</strong>. Ako osjećaš da gubiš kontrolu nad klađenjem ili si zabrinut/a za blisku osobu, obrati se <strong>školskom psihologu, pedagogu</strong> ili lokalnom <strong>Centru za mentalno zdravlje u BiH</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: KVIZ: KOLIKO POZNAJEŠ ZAKON? -->
+        <div id="tab-panel-kviz" class="hub-tab-panel hidden">
+          <div class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <div>
+                <h3 class="font-display text-xl font-bold text-slate-900 mb-1">Kviz: Koliko poznaješ zakon?</h3>
+                <p class="text-sm text-slate-600">5 kratkih pitanja baziranih direktno na podacima iz našeg istraživanja.</p>
+              </div>
+              <div class="px-4 py-2 rounded-xl bg-brand-light text-brand-dark text-sm font-bold">
+                Tačno: <span id="quizScore">0</span> / 5
+              </div>
+            </div>
+
+            <div id="quizContainer" class="space-y-5"></div>
+
+            <div class="mt-6 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+              <p id="quizFinalMessage" class="text-sm font-semibold text-brand-dark"></p>
+              <button id="restartQuizBtn" type="button" class="px-5 py-2.5 rounded-xl bg-brand text-white text-sm font-semibold hover:bg-brand-dark transition-colors">
+                Pokušaj ponovo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. GENERATOR PRIJAVE KRŠENJA PROPISA ==================== -->
+    <section id="prijava" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand">Alat za građane</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1.5 mb-3">
+            Generator prijave kršenja propisa
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base">
+            Sama zakonska zabrana nije dovoljna bez provjere dobi, nadzora i prijavljivanja kršenja propisa. Ovaj alat ti pomaže da brzo sastaviš jasan tekst prijave za nadležne organe.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+          <!-- Forma za unos -->
+          <div class="rounded-2xl bg-brand-muted border border-slate-200/80 p-6 space-y-4">
+            <div>
+              <label for="reportType" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Vrsta uočene nepravilnosti</label>
+              <select id="reportType" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand/40">
+                <option value="Prisustvo/uplata maloljetnika u kladionici">Prisustvo/uplata maloljetnika u kladionici</option>
+                <option value="Objekat bliže od 100 m od škole ili vjerskog objekta">Objekat bliže od 100 m od škole ili vjerskog objekta</option>
+                <option value="Omogućavanje online klađenja bez provjere dobi">Omogućavanje online klađenja bez provjere dobi</option>
+                <option value="Ostale nepravilnosti u radu priređivača">Ostale nepravilnosti</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="reportCity" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Grad / Općina</label>
+              <input id="reportCity" type="text" placeholder="npr. Sarajevo – Novo Sarajevo" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand/40" />
+            </div>
+
+            <div>
+              <label for="reportLocation" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Naziv / Adresa lokacije (opcionalno)</label>
+              <input id="reportLocation" type="text" placeholder="npr. Ulica i broj objekta ili naziv web stranice" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand/40" />
+            </div>
+
+            <div>
+              <label for="reportDesc" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Kratak opis uočenog</label>
+              <textarea id="reportDesc" rows="3" placeholder="npr. Uočeno da se osobama mlađim od 18 godina omogućava uplata bez provjere ličnog dokumenta..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand/40"></textarea>
+            </div>
+          </div>
+
+          <!-- Generisani tekst prijave -->
+          <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand">Generisani tekst prijave</span>
+              <button id="copyReportBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand text-white text-xs font-semibold hover:bg-brand-dark transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                </svg>
+                <span id="copyReportBtnText">Kopiraj tekst prijave</span>
+              </button>
+            </div>
+
+            <textarea id="generatedReportOutput" readonly rows="11" class="w-full p-4 rounded-xl bg-brand-muted border border-slate-200 text-xs sm:text-sm text-slate-800 font-mono leading-relaxed focus:outline-none"></textarea>
+
+            <p class="mt-3 text-xs text-slate-500 leading-relaxed">
+              <strong>Privatnost:</strong> Aplikacija nigdje ne šalje niti čuva uneseni tekst. Kopiraj generisani tekst i pošalji ga samostalno službenim kanalima Porezne uprave FBiH ili nadležne inspekcije.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. POLITIKA NAŠEG RAZREDA ==================== -->
+    <section id="politika" class="py-16 sm:py-20 bg-brand-dark text-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-light mb-2">
+            <span class="w-6 h-0.5 bg-brand-light inline-block"></span>
+            Prijedlozi mjera
+          </div>
+          <h2 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">
+            POLITIKA NAŠEG RAZREDA
+          </h2>
+          <p class="text-brand-light/85 text-sm sm:text-base">
+            Četiri konkretne mjere koje proizlaze iz našeg istraživanja s ciljem stvarne zaštite djece i mladih u praksi.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Mjera 1 -->
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-6 backdrop-blur-sm">
+            <div class="w-10 h-10 rounded-xl bg-brand-light text-brand-dark font-display font-extrabold flex items-center justify-center mb-4">01</div>
+            <h3 class="font-display font-bold text-base mb-2">Stroža provjera dobi</h3>
+            <p class="text-sm text-brand-light/85 leading-relaxed">
+              Obavezna provjera identiteta i dobi na ulazu u objekte te pouzdana verifikacija pri svakoj online registraciji.
+            </p>
+          </div>
+
+          <!-- Mjera 2 -->
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-6 backdrop-blur-sm">
+            <div class="w-10 h-10 rounded-xl bg-brand-light text-brand-dark font-display font-extrabold flex items-center justify-center mb-4">02</div>
+            <h3 class="font-display font-bold text-base mb-2">Kontrola udaljenosti</h3>
+            <p class="text-sm text-brand-light/85 leading-relaxed">
+              Dosljedna kontrola zakonske udaljenosti od 100 m od škola i vjerskih objekata uz javne i transparentne registre.
+            </p>
+          </div>
+
+          <!-- Mjera 3 -->
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-6 backdrop-blur-sm">
+            <div class="w-10 h-10 rounded-xl bg-brand-light text-brand-dark font-display font-extrabold flex items-center justify-center mb-4">03</div>
+            <h3 class="font-display font-bold text-base mb-2">Pojačan nadzor i kazne</h3>
+            <p class="text-sm text-brand-light/85 leading-relaxed">
+              Češći inspekcijski nadzori te brža i stroža primjena kaznenih mjera i oduzimanja odobrenja kod ponovljenih prekršaja.
+            </p>
+          </div>
+
+          <!-- Mjera 4 -->
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-6 backdrop-blur-sm">
+            <div class="w-10 h-10 rounded-xl bg-brand-light text-brand-dark font-display font-extrabold flex items-center justify-center mb-4">04</div>
+            <h3 class="font-display font-bold text-base mb-2">Edukacija i podrška</h3>
+            <p class="text-sm text-brand-light/85 leading-relaxed">
+              Preventivna edukacija u osnovnim i srednjim školama te dostupni anonimni digitalni alati za podršku mladima.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. MEDIJSKI ČLANCI I LISTA IZVORA ==================== -->
+    <section id="izvori" class="py-16 sm:py-20 bg-brand-muted">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand">Transparentnost istraživanja</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1.5 mb-3">
+            Medijski članci i lista izvora informacija
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base">
+            Korišteni pravni, institucionalni i medijski izvori (pristup: 28. 11. 2026.).
+          </p>
+        </div>
+
+        <!-- 2 istaknute kartice za medijske izvore -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+          <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+            <span class="inline-block text-xs font-bold text-brand uppercase tracking-wider mb-2">Detektor | 23. 10. 2026.</span>
+            <h3 class="font-display font-bold text-slate-900 text-base sm:text-lg mb-2">
+              „Tiket na klik: Kako BiH propušta da zaštiti maloljetnike od kladionica“
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Analiza opisuje dostupnost klađenja maloljetnicima, izazove nadzora i primjere objekata u blizini škola.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+            <span class="inline-block text-xs font-bold text-brand uppercase tracking-wider mb-2">Porezna uprava FBiH | 2. 4. 2026.</span>
+            <h3 class="font-display font-bold text-slate-900 text-base sm:text-lg mb-2">
+              „Izvršena 1.062 inspekcijska nadzora...“
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              U martu 2026. provedene su 1.062 kontrole; u 241 slučaju izdani su prekršajni nalozi, ukupno 949.550 KM kazni.
+            </p>
+          </div>
+        </div>
+
+        <!-- Numerisana lista svih 6 izvora -->
+        <div class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <h3 class="font-display font-bold text-slate-900 text-base sm:text-lg mb-4">Kompletna lista izvora</h3>
+          <ol class="space-y-3 text-sm text-slate-700 list-decimal list-inside">
+            <li class="p-3 rounded-xl bg-brand-muted border border-slate-200/60">
+              <strong>Zakon o igrama na sreću FBiH</strong>, „Službene novine FBiH“, br. 48/15 i 60/15. Federalno ministarstvo finansija:
+              <a href="https://www.fmf.gov.ba/Content/Read/igre-na-srecu" target="_blank" rel="noopener noreferrer" class="text-brand underline break-all">fmf.gov.ba/Content/Read/igre-na-srecu</a>
+            </li>
+            <li class="p-3 rounded-xl bg-brand-muted border border-slate-200/60">
+              <strong>Federalno ministarstvo finansija</strong> – Igre na sreću: zakoni, uredbe, pravilnici i obavijesti:
+              <a href="https://www.fmf.gov.ba/Content/Read/igre-na-srecu" target="_blank" rel="noopener noreferrer" class="text-brand underline break-all">fmf.gov.ba/Content/Read/igre-na-srecu</a>
+            </li>
+            <li class="p-3 rounded-xl bg-brand-muted border border-slate-200/60">
+              <strong>Porezna uprava FBiH (2. 4. 2026.)</strong> – Izvršena 1.062 inspekcijska nadzora:
+              <a href="https://www.pufbih.ba" target="_blank" rel="noopener noreferrer" class="text-brand underline break-all">pufbih.ba</a>
+            </li>
+            <li class="p-3 rounded-xl bg-brand-muted border border-slate-200/60">
+              <strong>Vlada FBiH (2. 4. 2026.)</strong> – Izvještaj o 1.062 inspekcijska nadzora i kaznama (949.550 KM):
+              <a href="https://fbihvlada.gov.ba" target="_blank" rel="noopener noreferrer" class="text-brand underline break-all">fbihvlada.gov.ba</a>
+            </li>
+            <li class="p-3 rounded-xl bg-brand-muted border border-slate-200/60">
+              <strong>Detektor (23. 10. 2026.)</strong> – Tiket na klik: Kako BiH propušta da zaštiti maloljetnike:
+              <a href="https://detektor.ba/kladionice-bih/" target="_blank" rel="noopener noreferrer" class="text-brand underline break-all">detektor.ba/kladionice-bih/</a>
+            </li>
+            <li class="p-3 rounded-xl bg-brand-muted border border-slate-200/60">
+              <strong>Parlament FBiH</strong> – Prijedlog zakona o izmjenama i dopunama Zakona o igrama na sreću (2026.):
+              <a href="https://parlamentfbih.gov.ba" target="_blank" rel="noopener noreferrer" class="text-brand underline break-all">parlamentfbih.gov.ba</a>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 7. FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-display font-bold text-slate-900 text-sm">Projekt Građanin | Školska 2026./2027. godina</p>
+        <p class="text-xs text-slate-500 mt-0.5">Zaštita maloljetnika od igara na sreću, prevencija i odvikavanje.</p>
+      </div>
+      <p class="text-xs text-slate-500 max-w-md sm:text-right">
+        Stranica je izrađena u edukativne svrhe kao 100% klijentska aplikacija bez baze podataka i bez prikupljanja ličnih podataka.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT LOGIKA ==================== -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. MOBILNA NAVIGACIJA
+    // ---------------------------------------------------------
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isHidden);
+      menuIconClose.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // ---------------------------------------------------------
+    // 2. COUNT-UP ANIMACIJA ZA STATISTIKU
+    // ---------------------------------------------------------
+    function formatBSNumber(num) {
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function animateCountUp(el) {
+      const target = parseInt(el.getAttribute('data-target'), 10);
+      const suffix = el.getAttribute('data-suffix') || '';
+      const duration = 1200;
+      const startTime = performance.now();
+
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        // Ease-out cubic
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(eased * target);
+        el.textContent = formatBSNumber(current) + suffix;
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        } else {
+          el.textContent = formatBSNumber(target) + suffix;
+        }
+      }
+      requestAnimationFrame(update);
+    }
+
+    const statsObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          document.querySelectorAll('.count-up').forEach(animateCountUp);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    const statsContainer = document.getElementById('statsContainer');
+    if (statsContainer) statsObserver.observe(statsContainer);
+
+    // ---------------------------------------------------------
+    // 3. TABOVI U INTERAKTIVNOM HUBU
+    // ---------------------------------------------------------
+    function switchHubTab(tabName) {
+      const panels = document.querySelectorAll('.hub-tab-panel');
+      const buttons = document.querySelectorAll('.hub-tab-btn');
+
+      panels.forEach(p => p.classList.add('hidden'));
+      buttons.forEach(b => {
+        b.classList.remove('bg-brand', 'text-white', 'shadow-sm');
+        b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+      });
+
+      const activePanel = document.getElementById('tab-panel-' + tabName);
+      const activeBtn = document.getElementById('tab-btn-' + tabName);
+      if (activePanel) activePanel.classList.remove('hidden');
+      if (activeBtn) {
+        activeBtn.classList.add('bg-brand', 'text-white', 'shadow-sm');
+        activeBtn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 4. KALKULATOR UŠTEDE & BROJAČ ČISTIH DANA (localStorage)
+    // ---------------------------------------------------------
+    const weeklySpendInput = document.getElementById('weeklySpendInput');
+    const weeklySpendSlider = document.getElementById('weeklySpendSlider');
+    const calcMonthly = document.getElementById('calcMonthly');
+    const calcYearly = document.getElementById('calcYearly');
+    const calcFiveYears = document.getElementById('calcFiveYears');
+    const calcAlternative = document.getElementById('calcAlternative');
+
+    function getAlternativeText(yearly) {
+      if (yearly < 500) {
+        return 'Kvalitetne bežične slušalice, nekoliko dobrih knjiga ili godišnja zaliha sportske opreme.';
+      } else if (yearly < 1200) {
+        return 'Godišnja članarina za teretanu ili sportski klub + nove patike i oprema.';
+      } else if (yearly < 2200) {
+        return 'Polaganje vozačkog ispita (B kategorija) ili kvalitetan novi laptop za školu i fakultet.';
+      } else if (yearly < 5000) {
+        return 'Putovanje u inostranstvo + vrhunski laptop i kompletna oprema za hobi ili edukaciju.';
+      } else {
+        return 'Ozbiljna ušteđevina za prvi automobil, školarinu na fakultetu ili pokretanje vlastitog projekta.';
+      }
+    }
+
+    function updateCalculator(val) {
+      let weekly = parseFloat(val);
+      if (isNaN(weekly) || weekly < 5) weekly = 5;
+      if (weekly > 500) weekly = 500;
+
+      const monthly = Math.round(weekly * 4.33);
+      const yearly = Math.round(weekly * 52);
+      const fiveYears = yearly * 5;
+
+      calcMonthly.textContent = formatBSNumber(monthly) + ' KM';
+      calcYearly.textContent = formatBSNumber(yearly) + ' KM';
+      calcFiveYears.textContent = formatBSNumber(fiveYears) + ' KM';
+      calcAlternative.textContent = getAlternativeText(yearly);
+
+      try {
+        localStorage.setItem('pg_weekly_spend', weekly.toString());
+      } catch (e) {}
+
+      renderTracker();
+    }
+
+    weeklySpendSlider.addEventListener('input', (e) => {
+      weeklySpendInput.value = e.target.value;
+      updateCalculator(e.target.value);
+    });
+
+    weeklySpendInput.addEventListener('input', (e) => {
+      const val = Math.min(500, Math.max(5, parseInt(e.target.value, 10) || 5));
+      weeklySpendSlider.value = val;
+      updateCalculator(val);
+    });
+
+    // Brojač čistih dana
+    const STORAGE_KEY_DATE = 'pg_clean_start_date';
+    const trackerSetup = document.getElementById('trackerSetup');
+    const trackerActive = document.getElementById('trackerActive');
+    const startTodayBtn = document.getElementById('startTodayBtn');
+    const customStartDate = document.getElementById('customStartDate');
+    const saveCustomDateBtn = document.getElementById('saveCustomDateBtn');
+    const cleanDaysCount = document.getElementById('cleanDaysCount');
+    const savedSoFarAmount = document.getElementById('savedSoFarAmount');
+    const trackerStartDateLabel = document.getElementById('trackerStartDateLabel');
+    const showResetConfirmBtn = document.getElementById('showResetConfirmBtn');
+    const resetConfirmBox = document.getElementById('resetConfirmBox');
+    const confirmResetBtn = document.getElementById('confirmResetBtn');
+    const cancelResetBtn = document.getElementById('cancelResetBtn');
+
+    // Postavi maksimalni datum na danas
+    const todayISO = new Date().toISOString().split('T')[0];
+    customStartDate.max = todayISO;
+    customStartDate.value = todayISO;
+
+    function getStoredStartDate() {
+      try {
+        return localStorage.getItem(STORAGE_KEY_DATE);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function setStoredStartDate(isoDate) {
+      try {
+        localStorage.setItem(STORAGE_KEY_DATE, isoDate);
+      } catch (e) {}
+      renderTracker();
+    }
+
+    function renderTracker() {
+      const savedDate = getStoredStartDate();
+      if (!savedDate) {
+        trackerSetup.classList.remove('hidden');
+        trackerActive.classList.add('hidden');
+        return;
+      }
+
+      trackerSetup.classList.add('hidden');
+      trackerActive.classList.remove('hidden');
+
+      const start = new Date(savedDate + 'T00:00:00');
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diffTime = todayMidnight - start;
+      const days = Math.max(0, Math.floor(diffTime / (1000 * 60 * 60 * 24)));
+
+      const weekly = parseFloat(weeklySpendSlider.value) || 30;
+      const savedKM = Math.round((weekly / 7) * days);
+
+      cleanDaysCount.textContent = days;
+      savedSoFarAmount.textContent = formatBSNumber(savedKM) + ' KM';
+
+      const parts = savedDate.split('-');
+      trackerStartDateLabel.textContent = `Početak: ${parts[2]}.${parts[1]}.${parts[0]}.`;
+
+      // Ažuriraj prekretnice
+      document.querySelectorAll('.milestone-badge').forEach(badge => {
+        const reqDays = parseInt(badge.getAttribute('data-days'), 10);
+        if (days >= reqDays) {
+          badge.className = 'milestone-badge p-2.5 rounded-xl border border-brand bg-brand text-white text-center text-xs font-bold shadow-sm';
+        } else {
+          badge.className = 'milestone-badge p-2.5 rounded-xl border border-slate-200 bg-brand-muted text-slate-400 text-center text-xs font-semibold';
+        }
+      });
+    }
+
+    startTodayBtn.addEventListener('click', () => {
+      setStoredStartDate(new Date().toISOString().split('T')[0]);
+    });
+
+    saveCustomDateBtn.addEventListener('click', () => {
+      if (customStartDate.value) {
+        setStoredStartDate(customStartDate.value);
+      }
+    });
+
+    showResetConfirmBtn.addEventListener('click', () => {
+      showResetConfirmBtn.classList.add('hidden');
+      resetConfirmBox.classList.remove('hidden');
+    });
+
+    cancelResetBtn.addEventListener('click', () => {
+      resetConfirmBox.classList.add('hidden');
+      showResetConfirmBtn.classList.remove('hidden');
+    });
+
+    confirmResetBtn.addEventListener('click', () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY_DATE);
+      } catch (e) {}
+      resetConfirmBox.classList.add('hidden');
+      showResetConfirmBtn.classList.remove('hidden');
+      renderTracker();
+    });
+
+    // Učitaj sačuvanu sedmičnu potrošnju ako postoji
+    try {
+      const savedWeekly = localStorage.getItem('pg_weekly_spend');
+      if (savedWeekly) {
+        weeklySpendInput.value = savedWeekly;
+        weeklySpendSlider.value = savedWeekly;
+      }
+    } catch (e) {}
+    updateCalculator(weeklySpendSlider.value);
+
+    // ---------------------------------------------------------
+    // 5. ANONIMNI TEST SAMOPROCJENE RIZIKA
+    // ---------------------------------------------------------
+    const riskQuestions = [
+      'Koliko često razmišljaš o tiketima, kvotama ili online igrama tokom nastave, učenja ili posla?',
+      'Da li ti se dešava da nakon gubitka odmah uplatiš novi tiket u pokušaju da vratiš izgubljeni novac?',
+      'Da li kriješ od porodice ili prijatelja koliko novca ili vremena trošiš na klađenje?',
+      'Da li si ikada potrošio/la novac namijenjen za užinu, prijevoz ili druge potrebe na igre na sreću?',
+      'Osjećaš li nervozu, nemir ili dosadu kada nekoliko dana ne odigraš tiket ili ne otvoriš kladioničarsku aplikaciju?',
+      'Dešava li ti se da igraš online igre na sreću duže nego što si planirao/la, bez jasne kontrole vremena?'
+    ];
+
+    const riskQuestionsContainer = document.getElementById('riskQuestionsContainer');
+    riskQuestions.forEach((qText, idx) => {
+      const div = document.createElement('div');
+      div.className = 'p-4 rounded-xl bg-brand-muted border border-slate-200/80';
+      div.innerHTML = `
+        <p class="text-sm font-semibold text-slate-800 mb-3">${idx + 1}. ${qText}</p>
+        <div class="flex flex-wrap gap-2.5">
+          <label class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm cursor-pointer hover:border-brand/50">
+            <input type="radio" name="rq_${idx}" value="0" class="accent-[#135054]" />
+            <span>Nikad</span>
+          </label>
+          <label class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm cursor-pointer hover:border-brand/50">
+            <input type="radio" name="rq_${idx}" value="1" class="accent-[#135054]" />
+            <span>Ponekad</span>
+          </label>
+          <label class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm cursor-pointer hover:border-brand/50">
+            <input type="radio" name="rq_${idx}" value="2" class="accent-[#135054]" />
+            <span>Često</span>
+          </label>
+        </div>
+      `;
+      riskQuestionsContainer.appendChild(div);
+    });
+
+    const riskTestForm = document.getElementById('riskTestForm');
+    const riskTestError = document.getElementById('riskTestError');
+    const riskResultBox = document.getElementById('riskResultBox');
+    const riskBadge = document.getElementById('riskBadge');
+    const riskScoreText = document.getElementById('riskScoreText');
+    const riskTitle = document.getElementById('riskTitle');
+    const riskSummary = document.getElementById('riskSummary');
+    const riskTipsList = document.getElementById('riskTipsList');
+
+    riskTestForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let total = 0;
+      let answered = 0;
+
+      for (let i = 0; i < riskQuestions.length; i++) {
+        const selected = document.querySelector(`input[name="rq_${i}"]:checked`);
+        if (selected) {
+          total += parseInt(selected.value, 10);
+          answered++;
+        }
+      }
+
+      if (answered < riskQuestions.length) {
+        riskTestError.classList.remove('hidden');
+        return;
+      }
+      riskTestError.classList.add('hidden');
+
+      let badgeText, titleText, summaryText, tips, boxClasses, badgeClasses;
+
+      if (total <= 3) {
+        badgeText = 'Nizak rizik';
+        titleText = 'Trenutno nema izraženih znakova rizičnog klađenja';
+        summaryText = 'Tvoji odgovori ukazuju na nizak nivo rizika. Ipak, važno je znati da su igre na sreću zakonom zabranjene maloljetnicima upravo zato što navika može nastati postepeno i neprimjetno.';
+        tips = [
+          'Zadrži jasnu granicu i izbjegavaj "usputne" tikete iz dosade.',
+          'Slobodno vrijeme usmjeri na sport, hobije ili druženje bez novčanog uloga.',
+          'Podijeli informacije o zakonskim pravilima sa vršnjacima.'
+        ];
+        boxClasses = 'bg-emerald-50 border-emerald-200 text-emerald-950';
+        badgeClasses = 'bg-emerald-600 text-white';
+      } else if (total <= 7) {
+        badgeText = 'Umjeren rizik – oprez';
+        titleText = 'Postoje rani znakovi navike na koje treba obratiti pažnju';
+        summaryText = 'Neki obrasci ponašanja pokazuju da klađenje počinje utjecati na tvoju pažnju, raspoloženje ili budžet. Sada je najbolji trenutak da povučeš ručnu i uvedeš konkretna ograničenja.';
+        tips = [
+          'Aktiviraj naš "Brojač čistih dana" u prvom tabu i postavi cilj od 30 dana bez klađenja.',
+          'Blokiraj kladioničarske web stranice i obriši aplikacije za praćenje kvota sa telefona.',
+          'Ograniči količinu gotovine koju nosiš sa sobom i otvoreno popričaj s osobom od povjerenja.'
+        ];
+        boxClasses = 'bg-amber-50 border-amber-200 text-amber-950';
+        badgeClasses = 'bg-amber-600 text-white';
+      } else {
+        badgeText = 'Povišen rizik – vrijeme za podršku';
+        titleText = 'Preporučuje se razgovor sa stručnom osobom ili osobom od povjerenja';
+        summaryText = 'Rezultat ukazuje na povišen rizik razvoja problema sa klađenjem. Nisi sam/a – ovisnost o kockanju je rješiva uz pravovremenu podršku i jasne korake.';
+        tips = [
+          'Razgovaraj iskreno sa roditeljima, školskim psihologom, pedagogom ili osobom kojoj vjeruješ.',
+          'Odmah blokiraj pristup stranicama za online klađenje i zatraži samoisključenje gdje je moguće.',
+          'Obrati se lokalnom Centru za mentalno zdravlje u BiH za besplatno i povjerljivo savjetovanje.'
+        ];
+        boxClasses = 'bg-rose-50 border-rose-200 text-rose-950';
+        badgeClasses = 'bg-rose-600 text-white';
+      }
+
+      riskResultBox.className = `mt-7 p-6 rounded-2xl border ${boxClasses}`;
+      riskBadge.className = `px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${badgeClasses}`;
+      riskBadge.textContent = badgeText;
+      riskScoreText.textContent = `Ukupan skor: ${total} / 12`;
+      riskTitle.textContent = titleText;
+      riskSummary.textContent = summaryText;
+      riskTipsList.innerHTML = tips.map(t => `<li>${t}</li>`).join('');
+      riskResultBox.classList.remove('hidden');
+    });
+
+    document.getElementById('resetRiskTestBtn').addEventListener('click', () => {
+      riskTestForm.reset();
+      riskResultBox.classList.add('hidden');
+      riskTestError.classList.add('hidden');
+    });
+
+    // ---------------------------------------------------------
+    // 6. KVIZ: KOLIKO POZNAJEŠ ZAKON?
+    // ---------------------------------------------------------
+    const quizData = [
+      {
+        q: '1. Postoji li jedinstven državni zakon za sve igre na sreću u Bosni i Hercegovini?',
+        options: ['Da, postoji jedinstven državni zakon', 'Ne, propisi su uređeni na nivou entiteta (npr. Zakon o igrama na sreću FBiH)'],
+        correct: 1,
+        explanation: 'U BiH ne postoji jedinstven državni zakon za sve igre na sreću; u FBiH se primjenjuje Zakon o igrama na sreću FBiH („Službene novine FBiH“, br. 48/15 i 60/15).'
+      },
+      {
+        q: '2. Kolika je zakonom propisana minimalna udaljenost kladionice od obrazovnih i vjerskih ustanova u FBiH?',
+        options: ['50 metara', '100 metara', '250 metara'],
+        correct: 1,
+        explanation: 'U FBiH je propisana najmanja udaljenost kladionica od obrazovnih i vjerskih ustanova od 100 metara.'
+      },
+      {
+        q: '3. Koji član Zakona o igrama na sreću FBiH zabranjuje maloljetnicima učestvovanje, uključujući i online klađenje?',
+        options: ['Član 5.', 'Član 18.', 'Član 48.'],
+        correct: 0,
+        explanation: 'Prema članu 5. Zakona, osobama mlađim od 18 godina zabranjeno je zaprimanje uplata i učestvovanje u kazinima, kladionicama, automat-klubovima i putem interneta.'
+      },
+      {
+        q: '4. Koliko je prekršajnih naloga izdala Porezna uprava FBiH u martu 2026. (od 1.062 provedene kontrole)?',
+        options: ['85 prekršajnih naloga', '241 prekršajni nalog', '512 prekršajnih naloga'],
+        correct: 1,
+        explanation: 'U martu 2026. Porezna uprava FBiH provela je 1.062 kontrole i izdala 241 prekršajni nalog, uz ukupno 949.550 KM kazni.'
+      },
+      {
+        q: '5. U koju osnovnu grupu igara prema Zakonu spada sportsko klađenje?',
+        options: ['Klasične (lutrijske) igre', 'Posebne igre na sreću'],
+        correct: 1,
+        explanation: 'Klađenje na sportske rezultate i druge neizvjesne događaje spada u posebne igre, za koje su propisani posebni uslovi i odobrenja.'
+      }
+    ];
+
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreEl = document.getElementById('quizScore');
+    const quizFinalMessage = document.getElementById('quizFinalMessage');
+    let quizScore = 0;
+    let quizAnsweredCount = 0;
+
+    function renderQuiz() {
+      quizScore = 0;
+      quizAnsweredCount = 0;
+      quizScoreEl.textContent = '0';
+      quizFinalMessage.textContent = '';
+      quizContainer.innerHTML = '';
+
+      quizData.forEach((item, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'p-5 rounded-xl bg-brand-muted border border-slate-200/80';
+
+        const qTitle = document.createElement('p');
+        qTitle.className = 'text-sm sm:text-base font-bold text-slate-900 mb-3';
+        qTitle.textContent = item.q;
+        card.appendChild(qTitle);
+
+        const optionsWrap = document.createElement('div');
+        optionsWrap.className = 'space-y-2';
+
+        const feedbackEl = document.createElement('div');
+        feedbackEl.className = 'hidden mt-3 p-3 rounded-lg text-xs sm:text-sm leading-relaxed';
+
+        item.options.forEach((optText, oIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-700 font-medium hover:border-brand hover:bg-brand-light/40 transition-colors';
+          btn.textContent = optText;
+
+          btn.addEventListener('click', () => {
+            // Onemogući sve opcije u ovom pitanju
+            const allBtns = optionsWrap.querySelectorAll('button');
+            allBtns.forEach(b => b.disabled = true);
+
+            quizAnsweredCount++;
+            if (oIdx === item.correct) {
+              quizScore++;
+              quizScoreEl.textContent = quizScore.toString();
+              btn.className = 'w-full text-left px-4 py-2.5 rounded-xl bg-emerald-600 text-white border border-emerald-600 text-sm font-semibold';
+              feedbackEl.className = 'mt-3 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm leading-relaxed';
+              feedbackEl.innerHTML = `<strong>Tačno!</strong> ${item.explanation}`;
+            } else {
+              btn.className = 'w-full text-left px-4 py-2.5 rounded-xl bg-rose-600 text-white border border-rose-600 text-sm font-semibold';
+              allBtns[item.correct].className = 'w-full text-left px-4 py-2.5 rounded-xl bg-emerald-100 text-emerald-900 border border-emerald-400 text-sm font-semibold';
+              feedbackEl.className = 'mt-3 p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-900 text-xs sm:text-sm leading-relaxed';
+              feedbackEl.innerHTML = `<strong>Netačno.</strong> ${item.explanation}`;
+            }
+
+            if (quizAnsweredCount === quizData.length) {
+              if (quizScore === 5) {
+                quizFinalMessage.textContent = 'Odlično! Poznaješ sve ključne zakonske činjenice (5/5).';
+              } else if (quizScore >= 3) {
+                quizFinalMessage.textContent = `Dobro znanje (${quizScore}/5)! Pogledaj objašnjenja za preostala pitanja.`;
+              } else {
+                quizFinalMessage.textContent = `Rezultat: ${quizScore}/5. Preporučujemo da ponovo pregledaš sekciju "Podaci i Zakon".`;
+              }
+            }
+          });
+
+          optionsWrap.appendChild(btn);
+        });
+
+        card.appendChild(optionsWrap);
+        card.appendChild(feedbackEl);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    document.getElementById('restartQuizBtn').addEventListener('click', renderQuiz);
+    renderQuiz();
+
+    // ---------------------------------------------------------
+    // 7. GENERATOR PRIJAVE KRŠENJA PROPISA
+    // ---------------------------------------------------------
+    const reportType = document.getElementById('reportType');
+    const reportCity = document.getElementById('reportCity');
+    const reportLocation = document.getElementById('reportLocation');
+    const reportDesc = document.getElementById('reportDesc');
+    const generatedReportOutput = document.getElementById('generatedReportOutput');
+    const copyReportBtn = document.getElementById('copyReportBtn');
+    const copyReportBtnText = document.getElementById('copyReportBtnText');
+
+    function updateReportText() {
+      const typeVal = reportType.value;
+      const cityVal = reportCity.value.trim() || '[Unesite grad/općinu]';
+      const locVal = reportLocation.value.trim() || '[Naziv / adresa objekta ili web stranice]';
+      const descVal = reportDesc.value.trim() || '[Kratak opis uočene nepravilnosti]';
+      const todayFormatted = new Date().toLocaleDateString('bs-BA');
+
+      const text = `PRIMA: Porezna uprava Federacije BiH / Nadležna inspekcija
+PREDMET: Prijava sumnje na kršenje Zakona o igrama na sreću FBiH
+DATUM: ${todayFormatted}
+
+Poštovani,
+
+ovim putem prijavljujem uočenu nepravilnost u radu priređivača igara na sreću, pozivajući se na odredbe Zakona o igrama na sreću FBiH („Službene novine FBiH“, br. 48/15 i 60/15), uključujući član 5. koji izričito zabranjuje učestvovanje maloljetnika u igrama na sreću.
+
+Vrsta nepravilnosti: ${typeVal}
+Grad / Općina: ${cityVal}
+Lokacija / Objekat: ${locVal}
+
+Opis uočenog:
+${descVal}
+
+Molim nadležne organe da, u skladu sa svojim zakonskim ovlaštenjima, izvrše inspekcijski nadzor i poduzmu odgovarajuće mjere.
+
+S poštovanjem,
+Građanin / Građanka`;
+
+      generatedReportOutput.value = text;
+    }
+
+    [reportType, reportCity, reportLocation, reportDesc].forEach(el => {
+      el.addEventListener('input', updateReportText);
+      el.addEventListener('change', updateReportText);
+    });
+    updateReportText();
+
+    // Kopiranje teksta pomoću document.execCommand('copy')
+    copyReportBtn.addEventListener('click', () => {
+      generatedReportOutput.select();
+      generatedReportOutput.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        copyReportBtnText.textContent = 'Kopirano!';
+        setTimeout(() => {
+          copyReportBtnText.textContent = 'Kopiraj tekst prijave';
+        }, 2000);
+      } catch (err) {
+        copyReportBtnText.textContent = 'Označi i kopiraj (Ctrl+C)';
+      }
+    });
+  </script>
+</body>
+</html>
